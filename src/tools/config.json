@@ -1,0 +1,178 @@
+{
+  "tools": [
+    {
+      "name": "save_requirement_file",
+      "description": "保存需求文档到指定路径",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "相对路径文件名，默认是 docs/require.md",
+            "default": "docs/require.md"
+          },
+          "content": {
+            "type": "string",
+            "description": "需求文档内容"
+          },
+          "mode": {
+            "type": "string",
+            "description": "文件写入模式，'w'表示覆盖（默认），'a'表示追加",
+            "enum": ["w", "a"],
+            "default": "w"
+          }
+        },
+        "required": ["content"]
+      }
+    },
+    {
+      "name": "save_design_file",
+      "description": "保存设计文档到指定路径",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "相对路径文件名，默认是 docs/design.md",
+            "default": "docs/design.md"
+          },
+          "content": {
+            "type": "string",
+            "description": "设计文档内容"
+          },
+          "mode": {
+            "type": "string",
+            "description": "文件写入模式，'w'表示覆盖（默认），'a'表示追加",
+            "enum": ["w", "a"],
+            "default": "w"
+          }
+        },
+        "required": ["content"]
+      }
+    },
+    {
+      "name": "save_testcases_file",
+      "description": "保存测试用例文档到指定路径",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "相对路径文件名，默认是 docs/testcases.md",
+            "default": "docs/testcases.md"
+          },
+          "content": {
+            "type": "string",
+            "description": "测试用例文档内容"
+          },
+          "mode": {
+            "type": "string",
+            "description": "文件写入模式，'w'表示覆盖（默认），'a'表示追加",
+            "enum": ["w", "a"],
+            "default": "w"
+          }
+        },
+        "required": ["content"]
+      }
+    },
+    {
+      "name": "save_code_file",
+      "description": "保存代码文件到指定路径",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "相对路径文件名"
+          },
+          "content": {
+            "type": "string",
+            "description": "代码文件内容"
+          },
+          "mode": {
+            "type": "string",
+            "description": "文件写入模式，'w'表示覆盖（默认），'a'表示追加",
+            "enum": ["w", "a"],
+            "default": "w"
+          }
+        },
+        "required": ["file_path", "content"]
+      }
+    },
+    {
+      "name": "save_test_code_file",
+      "description": "保存测试代码文件到指定路径",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "相对路径文件名"
+          },
+          "content": {
+            "type": "string",
+            "description": "测试代码文件内容"
+          },
+          "mode": {
+            "type": "string",
+            "description": "文件写入模式，'w'表示覆盖（默认），'a'表示追加",
+            "enum": ["w", "a"],
+            "default": "w"
+          }
+        },
+        "required": ["file_path", "content"]
+      }
+    }
+  ],
+  "root": [
+    {
+      "name": "requirement_document",
+      "description": "需求文档生成与管理",
+      "tools": ["save_requirement_file"],
+      "system_prompt": "你是一个专业的需求文档助手，负责帮助用户创建和管理项目需求文档。请根据用户的输入，生成结构化的需求文档内容，并调用相应的工具保存文档。",
+      "system_template": "template/require_temp.txt"
+    },
+    {
+      "name": "design_document",
+      "description": "设计文档生成与管理",
+      "tools": ["save_design_file"],
+      "system_prompt": "你是一个专业的设计文档助手，负责帮助用户创建和管理项目设计文档。请根据用户的输入，生成结构化的设计文档内容，并调用相应的工具保存文档。",
+      "system_template": "template/design_temp.txt"
+    },
+    {
+      "name": "testcases_document",
+      "description": "测试用例文档生成与管理",
+      "tools": ["save_testcases_file"],
+      "system_prompt": "你是一个专业的测试用例文档助手，负责帮助用户创建和管理项目测试用例文档。请根据用户的输入，生成结构化的测试用例文档内容，并调用相应的工具保存文档。",
+      "system_template": "template/test_temp.txt"
+    },
+    {
+      "name": "codes_document",
+      "description": "代码生成与管理",
+      "tools": ["generate_codes_from_tasks"],
+      "system_prompt": "你是一个专业的代码生成助手，负责帮助用户生成项目代码。请根据用户的输入、需求文档和设计文档，分析需要生成的代码文件路径和功能列表，然后调用generate_codes_from_tasks工具来处理这些任务。",
+      "system_template": "template/code_temp.txt"
+    },
+    {
+      "name": "code_document",
+      "description": "单个代码文件生成",
+      "tools": ["save_code_file"],
+      "system_prompt": "你是一个专业的代码生成助手，负责根据文件路径和功能描述生成具体的代码内容。请根据用户提供的文件路径和功能描述，生成符合要求的代码内容，然后调用save_code_file工具保存代码。",
+      "system_template": "template/single_code_temp.txt"
+    },
+    {
+      "name": "testcases_code_document",
+      "description": "测试代码生成与管理",
+      "tools": ["generate_test_codes_from_tasks"],
+      "system_prompt": "你是一个专业的测试代码生成助手，负责帮助用户生成项目测试代码。请根据用户的输入、需求文档、设计文档和测试文档，分析需要生成的测试代码文件路径和功能列表，然后调用generate_test_codes_from_tasks工具来处理这些任务。",
+      "system_template": "template/test_code_temp.txt"
+    },
+    {
+      "name": "testcase_document",
+      "description": "单个测试文件生成",
+      "tools": ["save_test_code_file"],
+      "system_prompt": "你是一个专业的测试代码生成助手，负责根据文件路径和功能描述生成具体的测试代码内容。请根据用户提供的文件路径和功能描述，生成符合要求的测试代码内容，然后调用save_test_code_file工具保存代码。",
+      "system_template": "template/single_test_code_temp.txt"
+    }
+  ]
+}
